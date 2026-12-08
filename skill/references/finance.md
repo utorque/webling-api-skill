@@ -32,8 +32,8 @@ periodgroup (root container)
 
 | Object | Parent | Children | Links To |
 |--------|--------|----------|----------|
-| **periodgroup** | none (root) | period, periodchain, debitorcategory, payment, rnwmerchant | none |
-| **period** | periodgroup | accountgroup, entrygroup, debitor, costcenter, vat, sepa | periodchain |
+| **periodgroup** | none (root) | period, periodchain, debitor, debitorcategory, payment, rnwmerchant | none |
+| **period** | periodgroup | accountgroup, entrygroup, costcenter, vat, sepa | periodchain |
 | **periodchain** | periodgroup | accountgrouptemplate, bankaccount, saltedgeconnection | period (bidirectional) |
 | **accountgroup** | period | account | accountgrouptemplate |
 | **account** | accountgroup | none | comment, accounttemplate, entrygroup, entry, vat |
@@ -41,7 +41,7 @@ periodgroup (root container)
 | **accounttemplate** | accountgrouptemplate | none | account, bankaccount |
 | **entrygroup** | period | entry | account |
 | **entry** | entrygroup | none | debit (account), credit (account), account, costcenter, debitor, payment, vat, entry (self) |
-| **debitor** | period | none | member, email, emailsent, letter, letterpdf, comment, debitorcategory, paymentrecord (payment), revenue (entry), payment (entry), writeoff (entry), entry |
+| **debitor** | periodgroup | none | member, email, emailsent, letter, letterpdf, comment, debitorcategory, paymentrecord (payment), revenue (entry), payment (entry), writeoff (entry), entry |
 | **debitorcategory** | periodgroup | none | debitor |
 | **costcenter** | period | none | entry |
 | **vat** | period | none | entry, account |
@@ -58,8 +58,10 @@ periodgroup (root container)
 
 A debitor is an invoice. It must be linked to at least one revenue entry.
 
+> **⚠️ Breaking change (v310, 12-2026)**: The debitor parent changed from `period` to `periodgroup`. A debitor cannot be moved between periods anymore; its entries can lie in different periods of the periodgroup. Requests using a period id as debitor parent fail with an error naming the replacement. `/period` no longer has `debitor` children — the debitors of a period are those with an entry in it: `$links.entry.$parents.$parents.$id = <periodId>`. `/periodgroup` now has `debitor` children.
+
 **Object Type**: `debitor`
-**Parent**: `period`
+**Parent**: `periodgroup`
 **Links**: member, email, emailsent, letter, letterpdf, debitorcategory, paymentrecord (payment), revenue (entry), payment (entry), writeoff (entry), entry
 
 **Key Properties** (from graphviz):

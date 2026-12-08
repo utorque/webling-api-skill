@@ -5,7 +5,7 @@
     "email": "contact@example.com"
   },
   "metadata": {
-    "description": "Webling API integration skills for Claude Code"
+    "description": "Webling API integration skills for agent CLIs"
   },
   "plugins": [
     {

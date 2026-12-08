@@ -1,6 +1,6 @@
-# Webling API Claude Skill
+# Webling API Agent Skill
 
-A comprehensive Claude skill that provides complete guidance for interacting with the [Webling](https://webling.ch) API, an association membership management and accounting software.
+A comprehensive agent skill that provides complete guidance for interacting with the [Webling](https://webling.ch) API, an association membership management and accounting software.
 
 **⚠️ Beta Status**: This project is provided as-is without any warranty. Some basic testing was done and proved that the skill works but mistakes WILL be made by the agent. Human validation and thorough testing of generated code is required.
 
@@ -8,7 +8,7 @@ A comprehensive Claude skill that provides complete guidance for interacting wit
 
 ## What It Does
 
-This skill enables Claude to understand and work with Webling's complete API, including:
+This skill enables the agent to understand and work with Webling's complete API, including:
 #### Fairly Tested :
 - **Member Management**: Members, groups, forms, attendance tracking
 - **Finance & Accounting**: Invoices, entries, accounts, periods, cost centers
@@ -19,7 +19,7 @@ This skill enables Claude to understand and work with Webling's complete API, in
 #### Untested or tests failed :
 - **Administration**: Users, roles, API keys
 
-## Installation for Claude Code
+## Installation for agent CLIs
 
 ### Add the marketplace
 ```bash
@@ -45,11 +45,11 @@ List your installed plugins:
 ## Direct Installation
 
 1. Download the latest `.skill` file from [Releases](https://github.com/utorque/webling-api-claude-skill/releases)
-2. Upload it to your Claude environment via the Skills interface
+2. Upload it to your agent environment via the Skills interface
 
 ## Usage
 
-Once installed, the skill automatically activates when you work with Webling API operations. Simply ask Claude to help with Webling tasks. Here are two tested examples :
+Once installed, the skill automatically activates when you work with Webling API operations. Simply ask your agent to help with Webling tasks. Here are two tested examples :
 ```
 "Create a webling api call using python and requests to get a dataframe of all members and their detail."
 "Do one to get all bookkeeping entries as a dataframe with columns "Date", "Debit Account", "Credit Account", "Value", "Text"."

@@ -51,7 +51,6 @@ A document is equivalent to a file on the filesystem.
   "readonly": false,
   "properties": {
     "title": "Annual Report",
-    "description": "Financial report for 2024",
     "file": {
       "href": "/document/1805/file/report.pdf",
       "size": 2048576,

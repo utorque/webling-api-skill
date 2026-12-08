@@ -169,25 +169,27 @@ for member in members:
 ### periodgroup
 
 **Parent**: none (root object)
-**Children**: period, periodchain, debitorcategory, payment, rnwmerchant
+**Children**: period, periodchain, debitor, debitorcategory, payment, rnwmerchant
 **Links To**: none
 
 **Use Cases**:
 - Root container for entire finance system
 - Typically only one periodgroup per instance
+- Since v310 (12-2026): parent of all debitors (invoices)
 
 ---
 
 ### period
 
 **Parent**: `periodgroup`
-**Children**: accountgroup, entrygroup, debitor, costcenter, vat, sepa
+**Children**: accountgroup, entrygroup, costcenter, vat, sepa
 **Links To**: periodchain (bidirectional)
 
 **Use Cases**:
 - Accounting period (e.g., "2024 Fiscal Year")
 - Contains all financial data for that period
 - Links to periodchain (chart of accounts template)
+- Since v310 (12-2026): no `debitor` children — debitors of a period: `$links.entry.$parents.$parents.$id = <periodId>`
 
 ---
 
@@ -286,7 +288,7 @@ for member in members:
 
 ### debitor
 
-**Parent**: `period`
+**Parent**: `periodgroup` (since v310 12-2026, was `period`)
 **Children**: none
 **Links To**: member, email, emailsent, letter, letterpdf, comment, debitorcategory, paymentrecord (payment), revenue (entry), payment (entry), writeoff (entry), entry
 

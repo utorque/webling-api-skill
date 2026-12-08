@@ -377,7 +377,7 @@ Individual attendance record linking members to presence lists.
 **Links**: member
 
 **Properties** (from data model):
-- `state` [enum] - Attendance state (e.g., present, absent, excused)
+- `state` [enum] - **Required**. One of: `attended`, `not_attended`, `excused`, `late`, `sick`. `null` is rejected (since 05-2026); initial state is typically `not_attended`.
 
 **Usage Pattern**:
 ```python

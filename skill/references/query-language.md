@@ -317,3 +317,9 @@ intExpr ::= "-"? /\d+/
 numberExpr ::= "-"? /\d+/ ( "." /\d* / )?
 jsonStringArrayExpr ::= "[" stringExpr ( "," stringExpr )* "]"
 ```
+
+## Boolean Comparisons (v310 strictness)
+
+- Comparing a bool with a number returns **HTTP 400**: `` `Checkbox` = 0 `` and `` `Checkbox` IN (1) `` fail. Use `` `Checkbox` = TRUE `` / `` `Checkbox` = FALSE `` instead.
+- Comparing `TRUE`/`FALSE` with a text or date property (e.g. `` `Vorname` = FALSE ``) returns **HTTP 400** (it used to match every object).
+- `` `Checkbox` IN (TRUE) `` matches the same objects as `` `Checkbox` = TRUE ``.

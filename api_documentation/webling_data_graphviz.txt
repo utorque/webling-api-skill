@@ -337,7 +337,7 @@ digraph Webling {
 			</td> </tr>
 			<tr> <td>
 				<table border="0" cellborder="0" cellspacing="0">
-					<tr> <td align="left" port="parents_debitor">parents: period</td> </tr>
+					<tr> <td align="left" port="parents_debitor">parents: periodgroup</td> </tr>
 				</table>
 			</td> </tr>
 		</table>>
@@ -1250,7 +1250,7 @@ digraph Webling {
 	datatype_bankaccount:parents_bankaccount -> datatype_periodchain:title_periodchain
 	datatype_calendarevent:parents_calendarevent -> datatype_calendar:title_calendar
 	datatype_costcenter:parents_costcenter -> datatype_period:title_period
-	datatype_debitor:parents_debitor -> datatype_period:title_period
+	datatype_debitor:parents_debitor -> datatype_periodgroup:title_periodgroup
 	datatype_debitorcategory:parents_debitorcategory -> datatype_periodgroup:title_periodgroup
 	datatype_document:parents_document -> datatype_documentgroup:title_documentgroup
 	datatype_documentgroup:parents_documentgroup -> datatype_documentgroup:title_documentgroup
