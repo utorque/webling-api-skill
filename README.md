@@ -19,33 +19,12 @@ This skill enables the agent to understand and work with Webling's complete API,
 #### Untested or tests failed :
 - **Administration**: Users, roles, API keys
 
-## Installation for CLAUDE CLI (potentially depreciated? Just ask your agent with this repo link, whichever you use)
+## Installation
 
-### Add the marketplace
-```bash
-/plugin marketplace add utorque/webling-api-claude-skill
-```
+There are two ways to use this skill:
 
-### Install the skill
-```bash
-/plugin install webling-api@webling-api
-```
-
-Or browse and install interactively:
-```bash
-/plugin
-```
-
-### Verify Installation
-List your installed plugins:
-```bash
-/plugin list
-```
-
-## Direct Installation
-
-1. Download the latest `.skill` file from [Releases](https://github.com/utorque/webling-api-claude-skill/releases)
-2. Upload it to your agent environment via the Skills interface
+1. **Use a release**: download the latest `.skill` file from [Releases](https://github.com/utorque/webling-api-claude-skill/releases) and install it through your agent's skill interface.
+2. **Clone directly**: clone this repository and point your agent at the [`/skill`](./skill) folder (or copy it into your agent's skills directory).
 
 ## Usage
 
@@ -55,9 +34,13 @@ Once installed, the skill automatically activates when you work with Webling API
 "Do one to get all bookkeeping entries as a dataframe with columns "Date", "Debit Account", "Credit Account", "Value", "Text"."
 ```
 
-## Dev tip
+## Development Tip
 
-I highly recommend to use one of webling's demos to test your code. You can for example use https://demo7.webling.ch/admin (email -> demo@webling.ch, pwd -> webling), create an api key there, and use it to test. The demo is reset every night, including the api keys. https://demo7.webling.ch/api is the source documentation and can be used to double check this skill as needed.
+When testing generated code, use one of Webling's demo instances instead of a production account:
+
+- **Demo environment**: <https://demo.webling.ch/admin> — sign in with `demo@webling.ch` / `webling`, then create an API key.
+- **Demo reset**: the demo resets nightly, including API keys, so expect to recreate your key from time to time.
+- **API reference**: <https://demo.webling.ch/api> is Webling's source documentation and the authoritative reference for double-checking this skill whenever something looks unclear or out of date.
 
 ## What's Included
 
