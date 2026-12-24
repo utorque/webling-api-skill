@@ -19,7 +19,7 @@ This skill enables the agent to understand and work with Webling's complete API,
 #### Untested or tests failed :
 - **Administration**: Users, roles, API keys
 
-## Installation for agent CLIs
+## Installation for CLAUDE CLI (potentially depreciated? Just ask your agent with this repo link, whichever you use)
 
 ### Add the marketplace
 ```bash
@@ -54,6 +54,10 @@ Once installed, the skill automatically activates when you work with Webling API
 "Create a webling api call using python and requests to get a dataframe of all members and their detail."
 "Do one to get all bookkeeping entries as a dataframe with columns "Date", "Debit Account", "Credit Account", "Value", "Text"."
 ```
+
+## Dev tip
+
+I highly recommend to use one of webling's demos to test your code. You can for example use https://demo7.webling.ch/admin (email -> demo@webling.ch, pwd -> webling), create an api key there, and use it to test. The demo is reset every night, including the api keys. https://demo7.webling.ch/api is the source documentation and can be used to double check this skill as needed.
 
 ## What's Included
 
